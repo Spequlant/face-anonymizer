@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymizace souborů sdílených z jiné aplikace (od 2.0): souhrn, zpracování (n/N), sdílení výsledku. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/shareRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:theme="@style/ThemeOverlay.FaceAnonymizer.Camera">
+
+    <ImageView
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="center_horizontal"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_stat_anon"
+        app:tint="@color/teal_light" />
+
+    <TextView
+        android:id="@+id/shareTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal"
+        android:text="@string/share_title"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="@color/sand" />
+
+    <TextView
+        android:id="@+id/shareSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textColor="@color/teal_light"
+        tools:text="3 fotky, 1 video" />
+
+    <TextView
+        android:id="@+id/shareSettings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_glass"
+        android:padding="16dp"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/sand"
+        tools:text="Rozmazání · Celá tvář · SPZ · bez metadat" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/shareProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:trackCornerRadius="4dp" />
+
+    <TextView
+        android:id="@+id/shareStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_horizontal"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/sand"
+        android:visibility="gone"
+        tools:text="Položka 2/4 · 35 %" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/sharePrimary"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="24dp"
+        android:text="@string/share_process" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/shareSecondary"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/offline_choice_edit"
+        android:textColor="@color/sand" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/shareClose"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/offline_choice_cancel"
+        android:textColor="@color/sand" />
+</LinearLayout>

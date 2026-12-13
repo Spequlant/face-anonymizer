@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ruční doladění videa z galerie (od 1.9): náhled snímku, posuvník času, režim Přidat / Odebrat, seznam úprav. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/editRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:theme="@style/ThemeOverlay.FaceAnonymizer.Camera">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/edit_title"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textColor="@color/sand" />
+
+    <TextView
+        android:id="@+id/editHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/edit_hint_add"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/teal_light" />
+
+    <com.example.faceanonymizer.EditFrameView
+        android:id="@+id/editFrame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:background="@color/slate_dark"
+        android:contentDescription="@string/edit_frame_description" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/editTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="88dp"
+            android:textAppearance="?attr/textAppearanceLabelLarge"
+            android:textColor="@color/sand"
+            tools:text="0:00.0 / 0:12.3" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/editSlider"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="@string/edit_seek_description"
+            android:valueFrom="0"
+            android:valueTo="1"
+            app:labelBehavior="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/editStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/teal_light" />
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/editModeGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:checkedButton="@id/editModeAdd"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <Button
+            android:id="@+id/editModeAdd"
+            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="@string/edit_mode_add" />
+
+        <Button
+            android:id="@+id/editModeRemove"
+            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="@string/edit_mode_remove" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/editList"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleLine="true" />
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/editEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/edit_list_empty"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/sand" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/editCompare"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/edit_compare"
+            android:textColor="@color/sand" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/editNextRisk"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/edit_next_risk"
+            android:textColor="@color/sand"
+            android:visibility="gone" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/editCancel"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/edit_cancel"
+            android:textColor="@color/sand" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/editProcess"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:text="@string/edit_process" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    1.6: celoobrazovkový náhled kamery, nad ním průsvitná horní lišta a spodní panel
+    (rychlé volby režimu, karusel režimů, spoušť). Vzácná nastavení jsou v sheet_settings.xml.
+    Průsvitné prvky mají vlastní tmavý motiv (ThemeOverlay.FaceAnonymizer.Camera), takže jsou čitelné
+    ve světlém i tmavém motivu systému. Okraje (výřez, lišty) se řeší za běhu přes WindowInsets.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true"
+    tools:context=".MainActivity">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/preview_description"
+        app:implementationMode="compatible"
+        app:scaleType="fillCenter" />
+
+    <com.example.faceanonymizer.OverlayView
+        android:id="@+id/overlayView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/overlay_description" />
+
+    <LinearLayout
+        android:id="@+id/permissionGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/permissionMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/permission_required"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="@color/sand" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/permissionButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/grant_permission" />
+    </LinearLayout>
+
+    <!-- Horní lišta: stav (tváře, FPS, REC), rychlý přepínač textu, kamera, nastavení. -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/scrim_top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp"
+        android:theme="@style/ThemeOverlay.FaceAnonymizer.Camera">
+
+        <LinearLayout
+            android:id="@+id/statusPill"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_glass_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <View
+                android:id="@+id/recDot"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_rec_dot"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/recordTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="@color/sand"
+                android:visibility="gone"
+                tools:text="REC 00:12"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:drawableStartCompat="@drawable/ic_person"
+                android:drawablePadding="6dp"
+                app:drawableTint="@color/teal_light"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="@color/sand"
+                tools:text="2 · 28 FPS" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/presetChip"
+            style="@style/Widget.Material3.Chip.Assist"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/sand"
+            app:chipBackgroundColor="@color/glass"
+            app:chipIcon="@drawable/ic_tune"
+            app:chipIconSize="18dp"
+            app:chipIconTint="@color/teal_light"
+            app:chipMinTouchTargetSize="48dp"
+            app:chipStrokeColor="@color/glass_stroke"
+            app:chipStrokeWidth="1dp"
+            tools:text="Vlastní" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/textChip"
+            style="@style/Widget.Material3.Chip.Assist"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/sand"
+            app:chipBackgroundColor="@color/glass"
+            app:chipIcon="@drawable/ic_text_fields"
+            app:chipIconSize="18dp"
+            app:chipIconTint="@color/teal_light"
+            app:chipMinTouchTargetSize="48dp"
+            app:chipStrokeColor="@color/glass_stroke"
+            app:chipStrokeWidth="1dp"
+            tools:text="vyp" />
+
+        <ImageButton
+            android:id="@+id/switchCameraButton"
+            style="@style/Widget.FaceAnonymizer.IconButton"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="@string/switch_camera"
+            android:src="@drawable/ic_sync" />
+
+        <ImageButton
+            android:id="@+id/settingsButton"
+            style="@style/Widget.FaceAnonymizer.IconButton"
+            android:contentDescription="@string/settings_open"
+            android:src="@drawable/ic_settings" />
+    </LinearLayout>
+
+    <!-- Spodní panel: karta zpracování videa NEBO rychlé volby + karusel + spoušť. -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginEnd="216dp"
+        android:background="@drawable/scrim_bottom"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="16dp"
+        android:theme="@style/ThemeOverlay.FaceAnonymizer.Camera">
+
+        <LinearLayout
+            android:id="@+id/offlineCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/offlineThumb"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@color/glass"
+                android:contentDescription="@string/offline_thumbnail_description"
+                android:padding="20dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_video_library"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.FaceAnonymizer.Thumb"
+                app:tint="@color/teal_light" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/offline_title"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="@color/teal_light" />
+
+                <TextView
+                    android:id="@+id/offlineStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/offline_preparing"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="@color/sand" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/offlineProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:indeterminate="true"
+                    app:indicatorColor="@color/teal_light"
+                    app:trackColor="@color/glass_stroke"
+                    app:trackCornerRadius="4dp"
+                    app:trackThickness="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/offlineCancelButton"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/offline_cancel" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/liveControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Rychlé volby: ukážou se jen ty, které vybraný režim používá (viz QuickControls). -->
+            <LinearLayout
+                android:id="@+id/quickCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_glass"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <LinearLayout
+                    android:id="@+id/targetRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="64dp"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/target_label"
+                        android:textAppearance="@style/TextAppearance.FaceAnonymizer.OverlayLabel" />
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/targetGroup"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/targetEyes"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/target_eyes" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/targetFace"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/target_face" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/targetBoth"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/target_both" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/intensityRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="64dp"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/intensity_label"
+                        android:textAppearance="@style/TextAppearance.FaceAnonymizer.OverlayLabel" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/intensitySlider"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/intensity_label"
+                        android:stepSize="1"
+                        android:value="50"
+                        android:valueFrom="0"
+                        android:valueTo="100"
+                        app:labelBehavior="gone"
+                        app:thumbColor="@color/teal_light"
+                        app:trackColorActive="@color/teal_light"
+                        app:trackColorInactive="@color/glass_stroke" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/colorRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="64dp"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/color_button"
+                        android:textAppearance="@style/TextAppearance.FaceAnonymizer.OverlayLabel" />
+
+                    <HorizontalScrollView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/colorSwatches"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/maskRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none">
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/maskGroup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mask0"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mask_emoji_0" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mask1"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mask_emoji_1" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mask2"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mask_emoji_2" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mask3"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mask_emoji_3" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/mask4"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mask_emoji_4" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/maskGallery"
+                            style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/mask_gallery_description"
+                            android:text="@string/mask_gallery" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <!-- Karusel režimů: karty se vytvářejí v kódu (ModeCarousel) podle QuickControls.CAROUSEL_ORDER. -->
+            <HorizontalScrollView
+                android:id="@+id/modeScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:contentDescription="@string/carousel_description"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/modeList"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+        </LinearLayout>
+
+    </LinearLayout>
+    <!-- Na šířku: spoušť a přepínač Foto / Video jsou v postranním sloupci vpravo. -->
+    <LinearLayout
+        android:id="@+id/shutterArea"
+        android:layout_width="216dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:theme="@style/ThemeOverlay.FaceAnonymizer.Camera">
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/captureGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/capture_group_description"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/capturePhoto"
+                style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/capture_photo" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/captureVideo"
+                style="@style/Widget.FaceAnonymizer.OverlayToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/capture_video" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <FrameLayout
+            android:id="@+id/shutterButton"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/shutter_ring"
+            android:clickable="true"
+            android:contentDescription="@string/shutter_photo_description"
+            android:focusable="true">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/shutterInner"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                app:cardBackgroundColor="@color/sand"
+                app:cardCornerRadius="32dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/shutterRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/pickVideoButton"
+                style="@style/Widget.FaceAnonymizer.IconButton"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="@string/pick_video"
+                android:src="@drawable/ic_video_library" />
+
+            <ImageButton
+                android:id="@+id/excludeMeButton"
+                style="@style/Widget.FaceAnonymizer.IconButton"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="@string/exclude_me"
+                android:src="@drawable/ic_person" />
+
+            <ImageButton
+                android:id="@+id/resetExclusionsButton"
+                style="@style/Widget.FaceAnonymizer.IconButton"
+                android:contentDescription="@string/reset_exclusions"
+                android:src="@drawable/ic_refresh" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

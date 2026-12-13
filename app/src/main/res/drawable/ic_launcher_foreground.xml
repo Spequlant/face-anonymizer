@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Obličej (písková) s mozaikou přes oči = anonymizace. Vše uvnitř bezpečné zóny 66 dp. -->
+    <path
+        android:fillColor="#F4EFE6"
+        android:pathData="M54,26 C42.5,26 35,35.5 35,49 C35,66 43,83 54,83 C65,83 73,66 73,49 C73,35.5 65.5,26 54,26 Z" />
+    <path
+        android:fillColor="#0F4458"
+        android:pathData="M37.5,44.0h4.4v4.4h-4.4zM46.3,44.0h4.4v4.4h-4.4zM55.1,44.0h4.4v4.4h-4.4zM63.9,44.0h4.4v4.4h-4.4zM41.9,48.5h4.4v4.4h-4.4zM50.7,48.5h4.4v4.4h-4.4zM59.5,48.5h4.4v4.4h-4.4zM68.3,48.5h4.4v4.4h-4.4zM37.5,53.0h4.4v4.4h-4.4zM46.3,53.0h4.4v4.4h-4.4zM55.1,53.0h4.4v4.4h-4.4zM63.9,53.0h4.4v4.4h-4.4z" />
+    <path
+        android:fillColor="#0F4458"
+        android:fillAlpha="0.45"
+        android:pathData="M41.9,44.0h4.4v4.4h-4.4zM50.7,44.0h4.4v4.4h-4.4zM59.5,44.0h4.4v4.4h-4.4zM68.3,44.0h4.4v4.4h-4.4zM37.5,48.5h4.4v4.4h-4.4zM46.3,48.5h4.4v4.4h-4.4zM55.1,48.5h4.4v4.4h-4.4zM63.9,48.5h4.4v4.4h-4.4zM41.9,53.0h4.4v4.4h-4.4zM50.7,53.0h4.4v4.4h-4.4zM59.5,53.0h4.4v4.4h-4.4zM68.3,53.0h4.4v4.4h-4.4z" />
+</vector>

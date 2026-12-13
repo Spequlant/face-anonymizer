@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tmavé prvky nad kamerou: barvy se berou z tohoto překryvu, ne z motivu den / noc. -->
+    <style name="ThemeOverlay.FaceAnonymizer.Camera" parent="">
+        <item name="colorPrimary">@color/teal_light</item>
+        <item name="colorOnPrimary">@color/ink</item>
+        <item name="colorSecondary">@color/teal_light</item>
+        <item name="colorOnSecondary">@color/ink</item>
+        <item name="colorSecondaryContainer">@color/mode_selected_bg</item>
+        <item name="colorOnSecondaryContainer">@color/sand</item>
+        <item name="colorSurface">@color/slate</item>
+        <item name="colorOnSurface">@color/sand</item>
+        <item name="colorOnSurfaceVariant">@color/teal_light</item>
+        <item name="colorOutline">@color/teal_light</item>
+    </style>
+
+    <style name="Widget.FaceAnonymizer.OverlayToggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textColor">@color/sand</item>
+        <item name="strokeColor">@color/glass_stroke</item>
+    </style>
+
+    <style name="Widget.FaceAnonymizer.SheetToggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="Widget.FaceAnonymizer.IconButton" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/on_glass_icon</item>
+    </style>
+
+    <style name="TextAppearance.FaceAnonymizer.SectionHeader" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.FaceAnonymizer.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.FaceAnonymizer.OverlayLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/teal_light</item>
+    </style>
+
+    <style name="ShapeAppearance.FaceAnonymizer.Thumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+</resources>

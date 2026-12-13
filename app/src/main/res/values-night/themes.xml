@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FaceAnonymizer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/night_primary</item>
+        <item name="colorOnPrimary">@color/night_on_primary</item>
+        <item name="colorPrimaryContainer">@color/night_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/teal_light</item>
+        <item name="colorSecondary">@color/night_primary</item>
+        <item name="colorOnSecondary">@color/night_on_primary</item>
+        <item name="colorSecondaryContainer">@color/night_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/night_on_secondary_container</item>
+        <item name="colorSurface">@color/night_surface</item>
+        <item name="colorOnSurface">@color/night_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/night_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/night_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/night_surface_container</item>
+        <item name="colorOutline">@color/night_outline</item>
+        <item name="colorError">@color/night_error</item>
+        <item name="colorOnError">@color/night_on_error</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/slate_dark</item>
+    </style>
+</resources>

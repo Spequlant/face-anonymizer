@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FaceAnonymizer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/teal</item>
+        <item name="colorOnPrimary">@color/sand</item>
+        <item name="colorPrimaryContainer">@color/teal_light</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/teal_light</item>
+        <item name="colorOnSecondary">@color/ink</item>
+        <item name="colorSecondaryContainer">@color/teal</item>
+        <item name="colorOnSecondaryContainer">@color/sand</item>
+        <item name="colorSurface">@color/day_surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/day_outline</item>
+        <item name="colorSurfaceContainer">@color/day_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/day_surface_container</item>
+        <item name="colorOutline">@color/day_outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/slate</item>
+    </style>
+
+    <!-- Editor videa (od 1.9): tmavé pozadí jako u kamery. -->
+    <style name="Theme.FaceAnonymizer.Editor">
+        <item name="android:windowBackground">@color/slate</item>
+    </style>
+</resources>

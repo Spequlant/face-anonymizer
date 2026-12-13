@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Porovnání před/po (od 2.0): fotka před uložením a snímek v editoru videa. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/compareTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/compare_title"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textColor="@color/sand" />
+
+    <TextView
+        android:id="@+id/compareHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/compare_hint"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="@color/teal_light" />
+
+    <com.example.faceanonymizer.CompareView
+        android:id="@+id/compareView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/compare_description" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compareNegative"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/compare_discard"
+            android:textColor="@color/sand" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/comparePositive"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:text="@string/compare_save" />
+    </LinearLayout>
+</LinearLayout>
